@@ -13,6 +13,15 @@ Uitwerking van 30 nov 2026, met de beslissingen uit het gesprek erbij.
 - **Stack v1 (voorstel):** Next.js 16 + Supabase + Tailwind 4, zelfde als portfolio-app
 - Open: klopt de startlijst met apparaten van de sportschool?
 
+## Opbouw v1 (5 dec 2026)
+
+- De weergave van het prototype is overgenomen als module (`lib/engine/louimoves.js`) binnen Next.js; zo werkt alles uit het ontwerp meteen. Schermen kunnen later één voor één naar React-componenten.
+- Alles draait in de browser met de Supabase-client; RLS zorgt dat iedereen alleen eigen rijen ziet. Geen eigen API nodig (komt pas bij Garmin).
+- **Tabellen:** `profiles` (weekdoel, pauzeweken, instellingen als jsonb), `library_items`, `workouts` (items met sets als jsonb in de training), `templates`, `body_measurements`. Sets als jsonb houdt opslaan simpel; grafieken worden toch in de app berekend.
+- **Offline:** elke wijziging staat direct in localStorage en gaat daarna naar Supabase (alleen verschillen). Lukt dat niet, dan opnieuw na 15 s of zodra er weer verbinding is. Bij gelijktijdig wijzigen op twee apparaten wint de laatste.
+- **Onboarding:** bij de eerste keer inloggen 5 korte stappen: welkom, weekdoel en vaste dagen (de drie startschema's worden over die dagen verdeeld), welke apparaten de sportschool heeft (de rest wordt verborgen), kleur, en hoe je logt. Overslaan kan; opnieuw bekijken via Instellingen → Account → Rondleiding. Opgeslagen als `settings.onboarded`.
+- Nog niet in v1: Garmin-koppeling, meldingen, CSV-import, account verwijderen vanuit de app, service worker (installeren werkt wel, openen zonder bereik nog niet).
+
 ## Uitgangspunten
 
 - Loggen tussen twee sets binnen 10 seconden, met één hand
