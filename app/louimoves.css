@@ -10,6 +10,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
@@ -429,3 +430,16 @@ label.field,div.field{display:grid;gap:6px;font-size:13px;color:var(--muted);fon
 .ob-nav{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
 .ob-nav .primary{width:100%}
 .ob-goal{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg);border-radius:var(--r-md);padding:10px 12px}
+
+/* typen in de stepper */
+.stepper .val{cursor:text}
+.stepper .val-in{width:100%;min-width:0;background:transparent;border:0;padding:0;text-align:center;font-family:var(--display);font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--fg);line-height:1;outline:none;border-radius:6px}
+.stepper .val-in:focus{background:var(--raised)}
+.editor.three .stepper .val-in{font-size:32px}
+/* in- en uitklappen */
+.fold svg{transition:transform .15s}
+.fold.open svg{transform:rotate(180deg)}
+.item.folded{padding-bottom:6px}
+.item.folded:not(.done) .item-title .meta{color:var(--muted)}
+/* geen zoom bij focus op iOS: velden minstens 16px */
+@media (max-width:899px){input,select,textarea{font-size:16px}}
