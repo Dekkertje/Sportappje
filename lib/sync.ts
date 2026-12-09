@@ -56,7 +56,10 @@ export function toRows(S: State, uid: string): Rows {
     r.templates[t.id as string] = { user_id: uid, id: t.id, position: i, name: t.name, days: t.days ?? [], items: t.items ?? [] }
   })
   for (const b of S.body) {
-    r.body_measurements[b.date as string] = { user_id: uid, date: b.date, kg: num(b.kg), waist: num(b.waist) }
+    const row: Obj = { user_id: uid, date: b.date, kg: num(b.kg), waist: num(b.waist) }
+    // Alleen meesturen als ingevuld: zo blijft opslaan werken zolang de kolom nog niet bestaat
+    if (num(b.thigh) !== null) row.thigh = num(b.thigh)
+    r.body_measurements[b.date as string] = row
   }
   // Los van de state: de weergave wijzigt arrays en objecten ter plekke
   return structuredClone(r)
@@ -82,7 +85,11 @@ export function fromRemote(d: Remote): State | null {
     })),
     tpl: [...d.templates].sort(byPos).map((t) => ({ id: t.id, name: t.name, days: t.days ?? [], items: t.items ?? [] })),
     body: d.body_measurements
-      .map((b) => ({ date: b.date, kg: num(b.kg), waist: num(b.waist) }))
+      .map((b) => {
+        const o: Obj = { date: b.date, kg: num(b.kg), waist: num(b.waist) }
+        if (num(b.thigh) !== null) o.thigh = num(b.thigh)
+        return o
+      })
       .sort((a, b) => ((a.date as string) < (b.date as string) ? -1 : 1)),
   }
 }
